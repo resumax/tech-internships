@@ -1,0 +1,37 @@
+name: Daily job refresh
+
+on:
+  schedule:
+    - cron: '45 15 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate README from live verified jobs
+        env:
+          OSS_OUT: ${{ runner.temp }}/oss
+          JOBS_URL: https://resumax.ai/api/oss/jobs
+        run: |
+          mkdir -p "$OSS_OUT/tech-internships"
+          node .github/scripts/gen-roles.mjs
+          cp "$OSS_OUT/tech-internships/README.md" README.md
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "chore: daily job refresh"
+            git push
+          else
+            echo "No changes"
+          fi
