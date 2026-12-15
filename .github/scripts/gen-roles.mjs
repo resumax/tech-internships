@@ -220,6 +220,31 @@ function generate(allJobs, repoKey) {
   out.push(`**Found a role we're missing or a dead link?** [Open an issue](../../issues/new) and we'll fold it in.`);
   out.push('');
 
+  const sponsorUrl = wantIntern
+    ? 'https://app.zapply.jobs/onboarding/?ref=github-cta-resumax'
+    : 'https://app.zapply.jobs/onboarding/?ref=github-cta-resumax-2';
+  out.push('## **Website & Autofill Extension**');
+  out.push('');
+  out.push(`[![Apply to jobs in seconds with Zapply.](apply-faster-banner.png)](${sponsorUrl})`);
+  out.push('');
+  out.push('Explore Zapply’s website and check out:');
+  out.push('');
+  out.push('- Our Chrome extension, which autofills job applications in seconds.');
+  out.push('- A dedicated job board featuring the latest openings across various roles.');
+  out.push('- User accounts with multiple profiles for different resume types and roles.');
+  out.push('- Job application tracking with streaks and commitment awards.');
+  out.push('');
+  out.push('Experience an advanced career journey with us! 🚀');
+  out.push('');
+  out.push('<p align="center">');
+  out.push(`  <a href="${sponsorUrl}">`);
+  out.push('    <img src="get-started-button.png" alt="Visit Zapply" width="700">');
+  out.push('  </a>');
+  out.push('</p>');
+  out.push('');
+  out.push('<p align="right"><sub>Sponsored by Zapply</sub></p>');
+  out.push('');
+
   // Browse by category: a quick nav, then one section per role family. Within a section, newest
   // first and de-clustered (round-robin companies per day). Sections are capped and share a global
   // byte budget so the whole file always renders; the overflow funnels to ResuMax.
